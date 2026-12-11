@@ -263,6 +263,22 @@ export const books: Book[] = [
   },
 ];
 
+// 性能評価用：既存の5ページと同じ本文・見出しを20回繰り返す。
+// 既存の書籍IDは変更せず、保存済みManifestとの衝突を回避する。
+const benchmarkSource = books.find((book) => book.id === "kokoro")!;
+const benchmarkPageCount = 100;
+books.push({
+  ...benchmarkSource,
+  id: "kokoro-benchmark-100",
+  title: "こころ（性能評価用100ページ）",
+  description: "既存の閲覧デモ用5ページを20回繰り返した性能評価用データ。原作全文ではありません。",
+  totalPages: benchmarkPageCount,
+  pages: Array.from({ length: benchmarkPageCount }, (_, index) => ({
+    ...benchmarkSource.pages[index % benchmarkSource.pages.length],
+    pageNumber: index + 1,
+  })),
+});
+
 export function getBookById(id: string): Book | undefined {
   return books.find((book) => book.id === id);
 }
